@@ -33,6 +33,25 @@ a:hover,button:hover {text-decoration: underline; text-underline-offset: 3px}
 #about p {margin-top: 12px; text-wrap:pretty}
 .contact {margin-top: 13px; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 0}
 .contact a+a:before {content: "/"; margin: 0 12px; color:#aaa; display:inline-block}
+.topics {
+  grid-column:1/-1; display:flex; flex-wrap:wrap; gap:9px 10px;
+  padding:0; margin-top:18px;
+}
+.topics li {
+  display:block; margin:0; padding:7px 14px; border-radius:6px;
+  background:#f0f4f8; color:#274b72; font-weight:500; line-height:1.45;
+}
+@media (max-width:800px) {
+  .topics {gap:8px; margin-top:14px}
+  .topics li {font-size:.92rem; padding:6px 10px}
+}
+@media (max-width:700px) {
+  html[lang=en] .topics {display:grid; grid-template-columns:repeat(2,minmax(0,max-content))}
+  html[lang=en] .topics li {font-size:clamp(.75rem,3.55vw,.92rem); padding:6px clamp(5px,2vw,10px); text-align:center}
+}
+@media (max-width:510px) {
+  html[lang=zh-CN] .topics {display:grid; grid-template-columns:repeat(2,minmax(0,max-content)); text-align:center}
+}
 .block {margin-top: 29px}
 ul {padding: 0; list-style: none}
 li {display:grid; grid-template-columns: 102px 1fr; margin:4px 0}
