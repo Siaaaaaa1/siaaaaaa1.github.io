@@ -40,3 +40,35 @@ viewer.addEventListener('click',event => {
   if (event.clientX < box.left || event.clientX > box.right ||
       event.clientY < box.top || event.clientY > box.bottom) viewer.close();
 });
+
+const comparison = document.querySelector('.comparison');
+const preview = comparison.querySelector('.play-demo');
+const movie = comparison.querySelector('video');
+const videoError = document.querySelector('.demo-error');
+
+function resetPreview(failed = false) {
+  const restoreFocus = document.activeElement === movie;
+  movie.hidden = true;
+  preview.hidden = false;
+  delete comparison.dataset.layout;
+  videoError.hidden = !failed;
+  if (restoreFocus) preview.focus({preventScroll:true});
+}
+
+preview.addEventListener('click', async () => {
+  const layout = matchMedia('(max-width: 560px)').matches ? 'tall' : 'wide';
+  comparison.dataset.layout = layout;
+  videoError.hidden = true;
+  preview.hidden = true;
+  movie.hidden = false;
+  const src = 'assets/vibrics-dance-' + layout + '.mp4';
+  if (movie.getAttribute('src') !== src || movie.error) movie.src = src;
+  else movie.currentTime = 0;
+  movie.focus({preventScroll:true});
+  try { await movie.play(); }
+  catch (error) {
+    if (error.name !== 'AbortError') resetPreview(true);
+  }
+});
+movie.addEventListener('ended', () => resetPreview());
+movie.addEventListener('error', () => resetPreview(true));
