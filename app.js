@@ -34,41 +34,29 @@ full.addEventListener('click',event => {
     canvas.scrollTo(x * full.width - canvas.clientWidth/2, y * full.height - canvas.clientHeight/2);
   }
 });
-viewer.addEventListener('click',event => {
-  if (event.target !== viewer) return;
-  const box = viewer.getBoundingClientRect();
-  if (event.clientX < box.left || event.clientX > box.right ||
-      event.clientY < box.top || event.clientY > box.bottom) viewer.close();
-});
 
-const comparison = document.querySelector('.comparison');
-const preview = comparison.querySelector('.play-demo');
-const movie = comparison.querySelector('video');
-const videoError = document.querySelector('.demo-error');
-
-function resetPreview(failed = false) {
-  const restoreFocus = document.activeElement === movie;
-  movie.hidden = true;
-  preview.hidden = false;
-  delete comparison.dataset.layout;
-  videoError.hidden = !failed;
-  if (restoreFocus) preview.focus({preventScroll:true});
-}
-
-preview.addEventListener('click', async () => {
-  const layout = matchMedia('(max-width: 560px)').matches ? 'tall' : 'wide';
-  comparison.dataset.layout = layout;
-  videoError.hidden = true;
-  preview.hidden = true;
-  movie.hidden = false;
-  const src = 'assets/vibrics-dance-' + layout + '.mp4';
-  if (movie.getAttribute('src') !== src || movie.error) movie.src = src;
-  else movie.currentTime = 0;
-  movie.focus({preventScroll:true});
-  try { await movie.play(); }
-  catch (error) {
-    if (error.name !== 'AbortError') resetPreview(true);
+const market = document.querySelector('#market');
+const demoLink = document.querySelector('#vibrics-demo');
+const movie = market.querySelector('video');
+demoLink.addEventListener('click', event => {
+  if (!market.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  market.showModal();
+  if (!movie.src || movie.error) {
+    movie.poster = 'assets/vibrics-market.jpg';
+    movie.src = demoLink.href;
+  } else {
+    movie.currentTime = 0;
   }
+  movie.play().catch(() => { /* Native controls remain available for manual playback. */ });
 });
-movie.addEventListener('ended', () => resetPreview());
-movie.addEventListener('error', () => resetPreview(true));
+market.addEventListener('close', () => movie.pause());
+
+for (const dialog of [viewer, market]) {
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+  });
+}
