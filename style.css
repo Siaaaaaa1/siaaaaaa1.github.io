@@ -31,7 +31,8 @@ a:hover,button:hover {text-decoration: underline; text-underline-offset: 3px}
 #lang {font-size:.94rem; min-height: 36px}
 .portrait {grid-column:2; grid-row:2/6; width:100%; height:auto; margin-top:-4px}
 #about p {margin-top:12px; text-wrap:pretty; max-width:76ch}
-#about .current strong {color:#234e78; font-weight:600}
+#about .current .team,#about .current strong {color:#234e78}
+#about .current strong {font-weight:600}
 #about .portrait {align-self:center}
 #news li {margin:6px 0}
 #news time {color:#526a83}
