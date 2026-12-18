@@ -5,8 +5,10 @@ document.getElementById('lang').onclick = () => {
 };
 for (const button of document.querySelectorAll('.refs button')) {
   const panel = document.getElementById(button.getAttribute('aria-controls'));
+  const highlight = button.closest("article").querySelector(".highlight");
   button.onclick = () => {
     panel.hidden = !panel.hidden;
+    highlight.hidden = !panel.hidden;
     button.setAttribute('aria-expanded',!panel.hidden);
   };
 }
