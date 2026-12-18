@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haowen Gao · 高浩文</title>
+<meta name="description" content="Haowen Gao, Ph.D. student at ICT, Chinese Academy of Sciences. Research on self-improving agents, reinforcement learning, and multimodal models.">
+<link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem('lang')==='zh-CN')document.documentElement.lang='zh-CN'}catch{}</script>
+<script defer src="app.js"></script></head>
+<body>
+<main>
+<section id="about">
+<div class="identity">
+<h1><span lang="en">Haowen Gao <span>(高浩文)</span></span><span lang="zh-CN">高浩文 <span>(Haowen Gao)</span></span></h1>
+<button id="lang" type="button"><span lang="en">中文</span><span lang="zh-CN">English</span></button>
+</div>
+<img class="portrait" src="assets/haowen.jpg" width="160" height="160" alt="Haowen Gao 高浩文">
+<p><span lang="en">I’m a Ph.D. student at the Institute of Computing Technology, Chinese Academy of Sciences (ICT, CAS), jointly advised by Xueqi Cheng and Liang Pang.</span><span lang="zh-CN">我在中国科学院计算技术研究所攻读博士学位，由程学旗和庞亮两位老师共同指导。</span></p>
+<p><span lang="en">I study how AI agents learn to use tools through reinforcement learning and how to evaluate multimodal models.</span><span lang="zh-CN">我研究如何通过强化学习让智能体学会使用工具，以及如何评测多模态模型。</span></p>
+<div class="contact">
+<a href="mailto:gaohaowen23s@ict.ac.cn">gaohaowen23s@ict.ac.cn</a>
+<a href="https://scholar.google.com/citations?user=aIcfZlEAAAAJ">Google Scholar</a>
+<a href="https://github.com/Siaaaaaa1">GitHub</a>
+</div>
+</section>
+<section id="news" class="block"><h2><span lang="en">News</span><span lang="zh-CN">近期动态</span></h2><ul><li><time datetime="2026-12"><span lang="en">Dec 2026</span><span lang="zh-CN">2026 年 12 月</span></time><div><span lang="en"><a href="#vibrics">Vibrics</a> and <a href="#anytool">AnyTool-Agent</a> were accepted at <strong>ICLR 2027</strong>.</span><span lang="zh-CN"><a href="#vibrics">Vibrics</a> 和 <a href="#anytool">AnyTool-Agent</a> 获 <strong>ICLR 2027</strong> 录用。</span></div></li><li><time datetime="2026-11"><span lang="en">Nov 2026</span><span lang="zh-CN">2026 年 11 月</span></time><div><span lang="en">I co-organized the <a href="#lass">LASS workshop</a> at <strong>CIKM 2026</strong> in Rome.</span><span lang="zh-CN">在罗马共同举办 <strong>CIKM 2026</strong> <a href="#lass">LASS 研讨会</a>。</span></div></li><li><time datetime="2026-01"><span lang="en">Jan 2026</span><span lang="zh-CN">2026 年 1 月</span></time><div><span lang="en"><a href="#diva">DIVA-GRPO</a> was accepted as a poster at <strong>ICLR 2026</strong>.</span><span lang="zh-CN"><a href="#diva">DIVA-GRPO</a> 获 <strong>ICLR 2026</strong> 录用，展示形式为 Poster。</span></div></li><li><time datetime="2025-07"><span lang="en">Jul 2025</span><span lang="zh-CN">2025 年 7 月</span></time><div><span lang="en">My first paper, <a href="#ghost">Generative Ghost</a>, was accepted for an oral presentation at <strong>ACM MM 2025</strong>.</span><span lang="zh-CN">我的首篇论文 <a href="#ghost">Generative Ghost</a> 获 <strong>ACM MM 2025</strong> 录用，入选口头报告（Oral）。</span></div></li></ul></section>
+<section id="publications" class="block"><h2><span lang="en">Publications</span><span lang="zh-CN">论文</span></h2><article id="vibrics">
+  <a class="figure" href="assets/vibrics.png" aria-haspopup="dialog">
+    <img src="assets/vibrics-thumb.png" width="504" height="259" loading="lazy" alt="">
+    <span class="sr"><span lang="en">Enlarge Vibrics Figure 1</span><span lang="zh-CN">放大 Vibrics 图 1</span></span>
+    <span class="figure-title" hidden><span lang="en">Vibrics · Figure 1 — How a shared rubric identifies mistakes in the water cycle videos</span><span lang="zh-CN">Vibrics · 图 1　用统一评分标准定位水循环视频中的错误</span></span>
+  </a>
+  <div class="paper">
+  <h3><a href="https://arxiv.org/abs/2612.12662">Vibrics: Unified Evaluation of Video Generation Pipelines with Request-Specific Rubrics</a></h3>
+  <p class="authors"><strong>Haowen Gao</strong>, Haoran Chen, Yuexiang Xie, Can Wang, Shasha Guo, Liang Pang, Xuanrui Lin, Zhaoyang Liu, Yaliang Li, Huawei Shen, Xueqi Cheng</p>
+  <div class="refs"><span class="venue"><em>ICLR 2027</em> (<span lang="en">Accepted</span><span lang="zh-CN">已录用</span>)</span>
+  <a href="https://arxiv.org/abs/2612.12662">arXiv</a>
+
+  <a href="https://siaaaaaa1.github.io/vibrics-project/"><span lang="en">Project</span><span lang="zh-CN">项目</span></a>
+  <span lang="en"><a href="https://siaaaaaa1.github.io/vibrics-project/#compare">Video demos</a></span><span lang="zh-CN"><a href="https://siaaaaaa1.github.io/vibrics-project/zh.html#compare">视频演示</a></span>
+
+
+  <button type="button" aria-expanded="false" aria-controls="summary-vibrics"><span lang="en">Summary</span><span lang="zh-CN">简介</span></button>
+  </div>
+  </div>
+  <p class="summary" id="summary-vibrics" hidden><span lang="en">When a generated video misses a detail, where did it disappear? We build a rubric from the original request and use it to check the rewritten prompt, the generation process, and the final video. Our benchmark covers 6,000 videos from 25 combinations of prompt rewriters and generators.</span><span lang="zh-CN">生成视频遗漏了用户要求，问题出在哪一步？我们根据原始需求制定评分标准，依次检查改写后的提示词、生成过程和成片。Vibrics-Bench 覆盖 25 种提示词改写方法与生成器的组合，共 6,000 条视频。</span></p>
+</article><article id="anytool">
+  <a class="figure" href="assets/anytool.png" aria-haspopup="dialog">
+    <img src="assets/anytool-thumb.png" width="504" height="265" loading="lazy" alt="">
+    <span class="sr"><span lang="en">Enlarge AnyTool-Agent Figure 1</span><span lang="zh-CN">放大 AnyTool-Agent 图 1</span></span>
+    <span class="figure-title" hidden><span lang="en">AnyTool-Agent · Figure 1 — Task synthesis and execution-grounded policy optimization</span><span lang="zh-CN">AnyTool-Agent · 图 1　任务合成与基于执行反馈的策略优化</span></span>
+  </a>
+  <div class="paper">
+  <h3><a href="https://arxiv.org/abs/2612.12533">AnyTool-Agent: API-Guided Tool Use for Data-Scarce Ecosystems via Execution-Grounded Policy Optimization</a></h3>
+  <p class="authors"><strong>Haowen Gao</strong>, Shasha Guo, Liang Pang, Haoran Chen, Zhaoyang Liu, Huawei Shen, Xueqi Cheng</p>
+  <div class="refs"><span class="venue"><em>ICLR 2027</em> (<span lang="en">Accepted</span><span lang="zh-CN">已录用</span>)</span>
+  <a href="https://arxiv.org/abs/2612.12533">arXiv</a>
+
+  <a href="https://siaaaaaa1.github.io/anytool-agent/"><span lang="en">Project</span><span lang="zh-CN">项目</span></a>
+
+  <a href="https://github.com/Siaaaaaa1/anytool-agent"><span lang="en">Code</span><span lang="zh-CN">代码</span></a>
+
+  <button type="button" aria-expanded="false" aria-controls="summary-anytool"><span lang="en">Summary</span><span lang="zh-CN">简介</span></button>
+  </div>
+  </div>
+  <p class="summary" id="summary-anytool" hidden><span lang="en">How can an agent learn to use a new API without examples of successful calls? We synthesize tasks from API documentation, verify them in a sandbox, and use execution feedback to assign credit to individual tool calls. At the same exploration budget, the resulting tasks cover 325 APIs versus 135 with random exploration.</span><span lang="zh-CN">缺少成功调用示例时，智能体如何学会使用新 API？我们从 API 文档合成任务，在沙箱中验证任务，再用执行反馈衡量每次工具调用的贡献。在相同探索预算下，合成任务覆盖了 325 个 API，随机探索覆盖 135 个。</span></p>
+</article><article id="diva">
+  <a class="figure" href="assets/diva.png" aria-haspopup="dialog">
+    <img src="assets/diva-thumb.png" width="504" height="188" loading="lazy" alt="">
+    <span class="sr"><span lang="en">Enlarge DIVA-GRPO Figure 2</span><span lang="zh-CN">放大 DIVA-GRPO 图 2</span></span>
+    <span class="figure-title" hidden><span lang="en">DIVA-GRPO · Figure 2 — Question variants and difficulty-adaptive advantage estimation</span><span lang="zh-CN">DIVA-GRPO · 图 2　题目变体与难度自适应优势估计</span></span>
+  </a>
+  <div class="paper">
+  <h3><a href="https://arxiv.org/abs/2603.01106">DIVA-GRPO: Enhancing Multimodal Reasoning through Difficulty-Adaptive Variant Advantage</a></h3>
+  <p class="authors"><strong>Haowen Gao*</strong>, Zhenyu Zhang*, Liang Pang, Fangda Guo, Hongjian Dou, Guannan Lv, Shaoguo Liu, Tingting Gao, Huawei Shen, Xueqi Cheng <small><span lang="en">(* equal contribution)</span><span lang="zh-CN">（* 共同一作）</span></small></p>
+  <div class="refs"><span class="venue"><em>ICLR 2026</em> (Poster)</span>
+  <a href="https://arxiv.org/abs/2603.01106">arXiv</a>
+
+
+
+  <a href="https://github.com/Siaaaaaa1/DIVA-GRPO"><span lang="en">Code</span><span lang="zh-CN">代码</span></a>
+
+  <button type="button" aria-expanded="false" aria-controls="summary-diva"><span lang="en">Summary</span><span lang="zh-CN">简介</span></button>
+  </div>
+  </div>
+  <p class="summary" id="summary-diva" hidden><span lang="en">When all sampled answers are right or all are wrong, GRPO gets little training signal. We adjust the difficulty of each question by perturbing text or images for easy examples and adding reasoning steps for hard ones. Comparing the original and modified questions helps the model learn from both.</span><span lang="zh-CN">一组答案全对或全错时，GRPO 很难获得有效的训练信号。我们根据题目难度生成变体，给简单题增加图文扰动，为难题补充推理步骤，再对照原题与变体的表现，让两类样本都能参与训练。</span></p>
+</article><article id="ghost">
+  <a class="figure" href="assets/ghost.png" aria-haspopup="dialog">
+    <img src="assets/ghost-thumb.png" width="504" height="305" loading="lazy" alt="">
+    <span class="sr"><span lang="en">Enlarge Generative Ghost Figure 1</span><span lang="zh-CN">放大 Generative Ghost 图 1</span></span>
+    <span class="figure-title" hidden><span lang="en">Generative Ghost · Figure 1 — Ranking bias toward AI-generated videos in video retrieval</span><span lang="zh-CN">Generative Ghost · 图 1　视频检索模型对 AI 生成视频的排序偏差</span></span>
+  </a>
+  <div class="paper">
+  <h3><a href="https://doi.org/10.1145/3746027.3754815">Generative Ghost: Investigating Ranking Bias Hidden in AI-Generated Videos</a></h3>
+  <p class="authors"><strong>Haowen Gao</strong>, Liang Pang, Shicheng Xu, Leigang Qu, Tat-Seng Chua, Huawei Shen, Xueqi Cheng</p>
+  <div class="refs"><span class="venue"><em>ACM MM 2025</em> (Oral)</span>
+  <a href="https://arxiv.org/abs/2502.07327">arXiv</a>
+
+
+
+  <a href="https://github.com/Siaaaaaa1/video-source-bias"><span lang="en">Code</span><span lang="zh-CN">代码</span></a>
+  <a href="https://doi.org/10.1145/3746027.3754815">ACM</a>
+  <button type="button" aria-expanded="false" aria-controls="summary-ghost"><span lang="en">Summary</span><span lang="zh-CN">简介</span></button>
+  </div>
+  </div>
+  <p class="summary" id="summary-ghost" hidden><span lang="en">Do video retrieval models rank AI-generated videos above real ones? We built a benchmark of 13,000 generated videos and found a systematic preference for generated clips. We traced the bias to both visual and temporal cues and tested a contrastive training method to change that preference.</span><span lang="zh-CN">视频检索模型会把 AI 生成的视频排在真实视频前面吗？我们构建了包含 13,000 条生成视频的基准，发现模型系统性地偏好生成视频。我们将偏差追溯到视觉和时序信息，并用对比学习调整模型的排序偏好。</span></p>
+</article></section>
+<section id="preprints" class="block"><h2><span lang="en">Preprints</span><span lang="zh-CN">预印本</span></h2><article id="selfevoskill">
+  <a class="figure" href="assets/selfevoskill.png" aria-haspopup="dialog">
+    <img src="assets/selfevoskill-thumb.png" width="504" height="217" loading="lazy" alt="">
+    <span class="sr"><span lang="en">Enlarge SelfEvoSkill Figure 2</span><span lang="zh-CN">放大 SelfEvoSkill 图 2</span></span>
+    <span class="figure-title" hidden><span lang="en">SelfEvoSkill · Figure 2 — Skill revision using paired runs</span><span lang="zh-CN">SelfEvoSkill · 图 2　基于成对执行的技能修订</span></span>
+  </a>
+  <div class="paper">
+  <h3><a href="https://arxiv.org/abs/2606.14239">SelfEvoSkill: Paired Execution Audits for Skill Revision without External Outcome Supervision</a></h3>
+  <p class="authors"><strong>Haowen Gao</strong>, Haoran Chen, Can Wang, Shasha Guo, Liang Pang, Zhaoyang Liu, Huawei Shen, Xueqi Cheng</p>
+  <div class="refs"><span class="venue"><em>arXiv 2026</em></span>
+  <a href="https://arxiv.org/abs/2606.14239">arXiv</a>
+
+
+
+
+
+  <button type="button" aria-expanded="false" aria-controls="summary-selfevoskill"><span lang="en">Summary</span><span lang="zh-CN">简介</span></button>
+  </div>
+  </div>
+  <p class="summary" id="summary-selfevoskill" hidden><span lang="en">We run the same task with and without a skill, then trace differences in the agent’s behavior to specific instructions. The agent revises those instructions and tries again without seeing task rewards or benchmark verifier outputs.</span><span lang="zh-CN">让同一智能体在相同环境中分别加载和不加载技能，执行同一任务。我们根据行为差异定位需要修改的指令，再反复执行和修订。修订过程无需读取任务奖励或基准验证器的输出。</span></p>
+</article><article id="piccolo">
+  <a class="figure" href="assets/piccolo.png" aria-haspopup="dialog">
+    <img src="assets/piccolo-thumb.png" width="504" height="217" loading="lazy" alt="">
+    <span class="sr"><span lang="en">Enlarge Piccolo Figure 1</span><span lang="zh-CN">放大 Piccolo 图 1</span></span>
+    <span class="figure-title" hidden><span lang="en">Piccolo · Figure 1 — Decision model training and inference</span><span lang="zh-CN">Piccolo · 图 1　决策模型的训练与推理</span></span>
+  </a>
+  <div class="paper">
+  <h3><a href="https://arxiv.org/abs/2611.24651">Piccolo: Co-Evolving Decision Models and Data through Recursive Self-Improvement</a></h3>
+  <p class="authors">Zhenqing Ling, Qirui Jiao, Daoyuan Chen, Cheng Chen, Xinji Mai, <strong>Haowen Gao</strong>, Zhuo Zhang, Xuchen Pan, Mengsu Ding, Jiaji Deng, Yuexiang Xie, Xiaoming Qin, Weirui Kuang, Zhaoyang Liu, Yaliang Li, Bolin Ding, Jingren Zhou</p>
+  <div class="refs"><span class="venue"><em><span lang="en">Technical report, 2026</span><span lang="zh-CN">技术报告，2026</span></em></span>
+  <a href="https://arxiv.org/abs/2611.24651">arXiv</a>
+
+  <a href="https://decisionplayground.agentscope.io/piccolo.html"><span lang="en">Project</span><span lang="zh-CN">项目</span></a>
+
+  <a href="https://github.com/agentscope-ai/Piccolo"><span lang="en">Code</span><span lang="zh-CN">代码</span></a>
+
+  <button type="button" aria-expanded="false" aria-controls="summary-piccolo"><span lang="en">Summary</span><span lang="zh-CN">简介</span></button>
+  </div>
+  </div>
+  <p class="summary" id="summary-piccolo" hidden><span lang="en">Piccolo models score candidate actions from text and images in a single forward pass. Research agents analyze the decisions, build training examples to address errors, and use the next round of results to improve both the data and the models.</span><span lang="zh-CN">Piccolo 系列模型根据文本和图像输入，通过一次前向计算为候选动作打分。研究智能体分析决策中的错误，针对薄弱环节构造训练样本，再根据下一轮实验结果调整数据和模型。</span></p>
+</article><article id="deepresearch">
+  <a class="figure" href="assets/deepresearch.png" aria-haspopup="dialog">
+    <img src="assets/deepresearch-thumb.png" width="504" height="261" loading="lazy" alt="">
+    <span class="sr"><span lang="en">Enlarge From Simple QA to Deep Research Figure 2</span><span lang="zh-CN">放大 From Simple QA to Deep Research 图 2</span></span>
+    <span class="figure-title" hidden><span lang="en">From Simple QA to Deep Research · Figure 2 — How a question evolves into a verifiable task</span><span lang="zh-CN">From Simple QA to Deep Research · 图 2　从简单问题到可验证的深度研究任务</span></span>
+  </a>
+  <div class="paper">
+  <h3><a href="https://arxiv.org/abs/2608.02163">From Simple QA to Deep Research: A Verifiable Benchmark Constructed through Iterative Task Evolution</a></h3>
+  <p class="authors">Can Wang*, Haoran Chen*, <strong>Haowen Gao</strong>, Hao Ding, Zhaoyang Liu, Zhiying Tu <small><span lang="en">(* equal contribution)</span><span lang="zh-CN">（* 共同一作）</span></small></p>
+  <div class="refs"><span class="venue"><em>arXiv 2026</em></span>
+  <a href="https://arxiv.org/abs/2608.02163">arXiv</a>
+
+
+
+
+
+  <button type="button" aria-expanded="false" aria-controls="summary-deepresearch"><span lang="en">Summary</span><span lang="zh-CN">简介</span></button>
+  </div>
+  </div>
+  <p class="summary" id="summary-deepresearch" hidden><span lang="en">We turn simple questions into 500 research tasks across 31 topics. Each task has a graph of reasoning steps and checkpoints so evaluators can verify individual claims in an answer.</span><span lang="zh-CN">我们把简单问答逐步扩展为覆盖 31 个主题的 500 项深度研究任务。每项任务都配有推理步骤和检查点组成的有向无环图，便于逐项核实答案中的事实。</span></p>
+</article></section>
+<section id="workshops" class="block"><h2><span lang="en">Workshops</span><span lang="zh-CN">研讨会</span></h2><article id="lass">
+
+  <div class="paper">
+  <h3><a href="https://doi.org/10.1145/3799682.3839292">The 2nd Workshop on LLM Agents for Social Simulation</a></h3>
+  <p class="authors">Yige Yuan, <strong>Haowen Gao</strong>, Bingbing Xu, Liang Pang, Yu Zhao, Shasha Guo, Xiaoyan Zhao, An Zhang, Junming Huang, Zhongyu Wei</p>
+  <div class="refs"><span class="venue"><em>CIKM 2026 Workshop</em></span>
+
+  <a href="https://lassworkshop26.github.io/"><span lang="en">Workshop</span><span lang="zh-CN">研讨会</span></a>
+
+
+
+  <a href="https://doi.org/10.1145/3799682.3839292">ACM</a>
+  <button type="button" aria-expanded="false" aria-controls="summary-lass"><span lang="en">Summary</span><span lang="zh-CN">简介</span></button>
+  </div>
+  </div>
+  <p class="summary" id="summary-lass" hidden><span lang="en">The second LASS workshop brought researchers together in Rome to discuss how language agents model human behavior, how to evaluate social simulations, and how to use them responsibly.</span><span lang="zh-CN">第二届 LASS 研讨会在罗马举行，讨论如何用语言智能体模拟人类行为、如何评估社会模拟结果，以及如何负责任地使用这些模拟。</span></p>
+</article></section>
+<section id="experience" class="block"><h2><span lang="en">Education</span><span lang="zh-CN">教育经历</span></h2><div class="edu"><strong><span lang="en">University of Chinese Academy of Sciences</span><span lang="zh-CN">中国科学院大学</span></strong><time><span lang="en">2023 — present</span><span lang="zh-CN">2023 年至今</span></time><p><span lang="en">Ph.D. student in Computer Science and Technology · Institute of Computing Technology, CAS</span><span lang="zh-CN">计算机科学与技术博士研究生 · 中国科学院计算技术研究所</span></p></div><div class="edu"><strong><span lang="en">Nankai University</span><span lang="zh-CN">南开大学</span></strong><time>2019 — 2023</time><p><span lang="en">B.Eng. in Information Security</span><span lang="zh-CN">信息安全 · 工学学士</span></p></div></section>
+<section id="industry" class="block"><h2><span lang="en">Internships</span><span lang="zh-CN">实习经历</span></h2><dl><div><dt><span lang="en">Baidu</span><span lang="zh-CN">百度</span></dt><dd><span lang="en">ERNIE · Agent Foundation Model Team</span><span lang="zh-CN">ERNIE · Agent 基模组</span></dd></div><div><dt><span lang="en">Alibaba</span><span lang="zh-CN">阿里巴巴</span></dt><dd><span lang="en">Tongyi Lab · AgentScope-ai</span><span lang="zh-CN">通义实验室 · AgentScope-ai</span></dd></div><div><dt><span lang="en">Tencent</span><span lang="zh-CN">腾讯</span></dt><dd><span lang="en">Weixin Group (WXG)</span><span lang="zh-CN">微信事业群（WXG）</span></dd></div><div><dt><span lang="en">Kuaishou</span><span lang="zh-CN">快手</span></dt><dd><span lang="en">Community Science · Foundation Models and Applications</span><span lang="zh-CN">社区科学线 · 基础大模型与应用部</span></dd></div><div><dt><span lang="en">ByteDance</span><span lang="zh-CN">字节跳动</span></dt><dd><span lang="en">Infrastructure</span><span lang="zh-CN">基础架构部</span></dd></div></dl></section>
+</main>
+<dialog id="viewer" aria-labelledby="figure-caption">
+  <div class="toolbar">
+    <a id="original" target="_blank" rel="noopener"><span lang="en">Full resolution</span><span lang="zh-CN">查看原图</span></a>
+    <form method="dialog"><button autofocus><span lang="en">Close</span><span lang="zh-CN">关闭</span></button></form>
+  </div>
+  <div class="canvas"><img alt=""></div>
+  <p id="figure-caption"></p>
+</dialog>
+</body></html>
