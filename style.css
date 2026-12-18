@@ -123,24 +123,41 @@ body:has(dialog[open]) {overflow:hidden}
 
 #lass {display:block}
 
-
-#market {
-  border:0; padding:0; width:min(1000px,96vw); max-width:96vw;
+#happywan {
+  border:0; padding:0; width:min(1024px,96vw); max-width:96vw;
   max-height:96dvh; color:inherit;
 }
-#market video {
-  display:block; width:100%; height:auto; aspect-ratio:16/9;
-  max-height:calc(96dvh - 7rem); background:#0d0e10; object-fit:contain;
+#happywan .toolbar {gap:16px}
+#gallery-title {margin-right:auto}
+#happywan[data-layout=tall] {width:min(96vw, 55dvh)}
+.screen {position:relative; background:#0d0e10}
+.screen video {display:block; width:100%; aspect-ratio:32/9}
+[data-layout=tall] video {aspect-ratio:8/9}
+.method {
+  position:absolute; top:9px; left:10px; padding:2px 8px; pointer-events:none;
+  font-size:.84rem; font-weight:550; color:white; background:#000b; border-radius:3px;
 }
-#market .toolbar {gap:16px}
-#market-title {margin-right:auto}
-.market-footer {padding:12px 18px; font-size:.94rem; line-height:1.45}
-@media (max-width:380px) {
-  #market .toolbar {font-size:.875rem; gap:10px; padding-inline:10px}
+.method.refined {left:calc(50% + 10px)}
+[data-layout=tall] .refined {left:10px; top:calc(50% + 9px)}
+#case-note {margin:11px 16px; font-size:.94rem; line-height:1.45}
+.clips {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin:12px 16px 14px}
+.clips button {color:#45484d; font-size:.91rem; line-height:1.45; padding-bottom:4px; border-bottom:3px solid transparent}
+.clips button[aria-pressed=true] {border-color:#125da6; color:#125da6; font-weight:650}
+.clips img {display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; margin-bottom:5px}
+.short-name {display:none}
+@media (max-width:650px) {
+  #happywan .toolbar {font-size:.875rem; gap:12px; padding:4px 10px}
+  .clips {gap:5px; margin:10px}
+  .clips button {font-size:.78rem}
+  .long-name {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+  .short-name {display:inline}
+  .method {font-size:.76rem; padding:1px 5px}
+  #case-note {margin:9px 10px; font-size:.875rem; min-height:2.9em}
 }
-@media (max-height:500px) {
-  #market {width:min(96vw,calc((96dvh - 44px) * 16 / 9))}
-  #market video {max-height:calc(96dvh - 44px)}
-  #market .toolbar {padding-block:4px}
-  .market-footer {display:none}
+@media (max-height:610px) and (orientation:landscape) {
+  #happywan {width:min(96vw,calc((96dvh - 106px) * 32 / 9))}
+  #happywan .toolbar {padding-block:3px}
+  .clips {margin:4px 10px 6px}
+  .clips img,#case-note {display:none}
+  .clips button {min-height:40px; padding:2px 0}
 }

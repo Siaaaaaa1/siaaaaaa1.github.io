@@ -35,24 +35,46 @@ full.addEventListener('click',event => {
   }
 });
 
-const market = document.querySelector('#market');
+const gallery = document.querySelector('#happywan');
 const demoLink = document.querySelector('#vibrics-demo');
-const movie = market.querySelector('video');
-demoLink.addEventListener('click', event => {
-  if (!market.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  market.showModal();
-  if (!movie.src || movie.error) {
-    movie.poster = 'assets/vibrics-market.jpg';
-    movie.src = demoLink.href;
-  } else {
-    movie.currentTime = 0;
-  }
-  movie.play().catch(() => { /* Native controls remain available for manual playback. */ });
-});
-market.addEventListener('close', () => movie.pause());
+const movie = gallery.querySelector('video');
+const choices = [...gallery.querySelectorAll('[data-clip]')];
+const note = gallery.querySelector('#case-note');
+const portrait = matchMedia('(max-width: 650px) and (orientation: portrait)');
 
-for (const dialog of [viewer, market]) {
+function playClip(button, resumeAt = 0, autoplay = true) {
+  const layout = portrait.matches ? 'tall' : 'wide';
+  gallery.dataset.layout = layout;
+  const path = 'assets/happywan/' + button.dataset.clip + '-' + layout;
+  choices.forEach(other => other.setAttribute('aria-pressed', other === button));
+  note.replaceChildren(button.querySelector('template').content.cloneNode(true));
+  if (movie.getAttribute('src') !== path + '.mp4' || movie.error) {
+    movie.poster = path + '.jpg';
+    movie.src = path + '.mp4';
+  }
+  movie.currentTime = resumeAt;
+  if (autoplay) movie.play().catch(() => { /* Keep native controls if playback requires another gesture. */ });
+}
+
+for (const button of choices) button.addEventListener('click', () => playClip(button));
+demoLink.addEventListener('click', event => {
+  if (!gallery.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  gallery.showModal();
+  for (const img of gallery.querySelectorAll('img[data-src]')) {
+    img.src = img.dataset.src;
+    delete img.dataset.src;
+  }
+  playClip(choices[0]);
+});
+gallery.addEventListener('close', () => movie.pause());
+portrait.addEventListener('change', () => {
+  if (!gallery.open) return;
+  const selected = gallery.querySelector('[aria-pressed=true]');
+  playClip(selected, movie.currentTime, !movie.paused);
+});
+
+for (const dialog of [viewer, gallery]) {
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
     const box = dialog.getBoundingClientRect();

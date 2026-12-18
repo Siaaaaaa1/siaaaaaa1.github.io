@@ -4,9 +4,9 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Haowen Gao · 高浩文</title>
 <meta name="description" content="Haowen Gao, Ph.D. student at ICT, Chinese Academy of Sciences. Research on reinforcement learning, AI agents, and multimodal models.">
-<link rel="stylesheet" href="style.css?v=market1">
+<link rel="stylesheet" href="style.css?v=happywan1">
 <script>try{if(localStorage.getItem('lang')==='zh-CN')document.documentElement.lang='zh-CN'}catch{}</script>
-<script defer src="app.js?v=market1"></script></head>
+<script defer src="app.js?v=happywan1"></script></head>
 <body>
 <main>
 <section id="about">
@@ -36,7 +36,7 @@
   <a href="https://arxiv.org/abs/2612.12662">arXiv</a>
 
   <a href="https://siaaaaaa1.github.io/vibrics-project/"><span lang="en">Project</span><span lang="zh-CN">项目</span></a>
-  <a id="vibrics-demo" href="assets/vibrics-market.mp4" aria-haspopup="dialog" aria-controls="market"><span lang="en">Video</span><span lang="zh-CN">视频</span></a>
+  <a id="vibrics-demo" href="assets/happywan/space-wide.mp4" aria-haspopup="dialog" aria-controls="happywan"><span lang="en">Video</span><span lang="zh-CN">视频</span></a>
 
 
   <button type="button" aria-expanded="false" aria-controls="summary-vibrics"><span lang="en">Summary</span><span lang="zh-CN">简介</span></button>
@@ -185,15 +185,40 @@
 <section id="experience" class="block"><h2><span lang="en">Education</span><span lang="zh-CN">教育经历</span></h2><div class="edu"><strong><span lang="en">University of Chinese Academy of Sciences</span><span lang="zh-CN">中国科学院大学</span></strong><time><span lang="en">2023 — present</span><span lang="zh-CN">2023 年至今</span></time><p><span lang="en">Ph.D. student in Computer Science and Technology · Institute of Computing Technology, CAS</span><span lang="zh-CN">计算机科学与技术博士研究生 · 中国科学院计算技术研究所</span></p></div><div class="edu"><strong><span lang="en">Nankai University</span><span lang="zh-CN">南开大学</span></strong><time>2019 — 2023</time><p><span lang="en">B.Eng. in Information Security</span><span lang="zh-CN">信息安全 · 工学学士</span></p></div></section>
 <section id="industry" class="block"><h2><span lang="en">Internships</span><span lang="zh-CN">实习经历</span></h2><dl><div><dt><span lang="en">Baidu</span><span lang="zh-CN">百度</span></dt><dd><span lang="en">ERNIE · Agent Foundation Model Team</span><span lang="zh-CN">ERNIE · Agent 基模组</span></dd></div><div><dt><span lang="en">Alibaba</span><span lang="zh-CN">阿里巴巴</span></dt><dd><span lang="en">Tongyi Lab · AgentScope-ai</span><span lang="zh-CN">通义实验室 · AgentScope-ai</span></dd></div><div><dt><span lang="en">Tencent</span><span lang="zh-CN">腾讯</span></dt><dd><span lang="en">Weixin Group (WXG)</span><span lang="zh-CN">微信事业群（WXG）</span></dd></div><div><dt><span lang="en">Kuaishou</span><span lang="zh-CN">快手</span></dt><dd><span lang="en">Community Science · Foundation Models and Applications</span><span lang="zh-CN">社区科学线 · 基础大模型与应用部</span></dd></div><div><dt><span lang="en">ByteDance</span><span lang="zh-CN">字节跳动</span></dt><dd><span lang="en">Infrastructure</span><span lang="zh-CN">基础架构部</span></dd></div></dl></section>
 </main>
-<dialog id="market" aria-labelledby="market-title">
+<dialog id="happywan" aria-labelledby="gallery-title">
   <div class="toolbar">
-    <strong id="market-title"><span lang="en">Floating market</span><span lang="zh-CN">水上市场</span></strong>
+    <strong id="gallery-title">HappyWan</strong>
     <span lang="en"><a href="https://siaaaaaa1.github.io/vibrics-project/#compare">All demos</a></span><span lang="zh-CN"><a href="https://siaaaaaa1.github.io/vibrics-project/zh.html#compare">全部演示</a></span>
     <form method="dialog"><button autofocus><span lang="en">Close</span><span lang="zh-CN">关闭</span></button></form>
   </div>
-  <video controls playsinline preload="none" width="1280" height="720" aria-labelledby="market-title" aria-describedby="market-note"></video>
-  <div class="market-footer">
-    <p id="market-note"><span lang="en">At 9.4 seconds, the camera on the left is still under the bridge. On the right, it has risen above the market.</span><span lang="zh-CN">第 9.4 秒，左侧镜头还在桥下，右侧改进版已经拉高镜头，拍到了市场全景。</span></p>
+  <div class="screen">
+    <video controls playsinline muted preload="auto" aria-labelledby="gallery-title" aria-describedby="case-note"></video>
+    <span class="method"><span lang="en">Direct</span><span lang="zh-CN">直接生成</span></span>
+    <span class="method refined">Vibrics-Refine</span>
+  </div>
+  <p id="case-note" aria-live="polite"></p>
+  <div class="clips" role="group" aria-labelledby="gallery-title">
+    <button type="button" data-clip="space" aria-pressed="false">
+      <img data-src="assets/happywan/space.jpg" width="352" height="198" alt="">
+      <span class="long-name"><span lang="en">Into orbit</span><span lang="zh-CN">飞入轨道</span></span><span class="short-name" aria-hidden="true"><span lang="en">Orbit</span><span lang="zh-CN">太空</span></span>
+      <template><span lang="en">At 11.5 s, the refined shot flies past the station’s solar panels.</span><span lang="zh-CN">第 11.5 秒，改进版的镜头从空间站的太阳能板旁掠过。</span></template>
+    </button><button type="button" data-clip="flowers" aria-pressed="false">
+      <img data-src="assets/happywan/flowers.jpg" width="352" height="198" alt="">
+      <span class="long-name"><span lang="en">Wildflowers</span><span lang="zh-CN">野花与蜜蜂</span></span><span class="short-name" aria-hidden="true"><span lang="en">Flowers</span><span lang="zh-CN">野花</span></span>
+      <template><span lang="en">Compare the bee at 5.4 s in Direct with the close-up at 6.8 s in Vibrics-Refine.</span><span lang="zh-CN">直接生成版在第 5.4 秒掠过蜜蜂，改进版在第 6.8 秒给了蜜蜂一个特写。</span></template>
+    </button><button type="button" data-clip="stage" aria-pressed="false">
+      <img data-src="assets/happywan/stage.jpg" width="352" height="198" alt="">
+      <span class="long-name"><span lang="en">Solo dance</span><span lang="zh-CN">现代舞独舞</span></span><span class="short-name" aria-hidden="true"><span lang="en">Dance</span><span lang="zh-CN">独舞</span></span>
+      <template><span lang="en">At 13.1 s, the dancer holds her final pose as the spotlight narrows in Vibrics-Refine.</span><span lang="zh-CN">第 13.1 秒，改进版的舞者舒展定格，聚光灯逐渐收拢。</span></template>
+    </button><button type="button" data-clip="ash" aria-pressed="false">
+      <img data-src="assets/happywan/ash.jpg" width="352" height="198" alt="">
+      <span class="long-name"><span lang="en">Ash Walker</span><span lang="zh-CN">灰烬行者</span></span><span class="short-name" aria-hidden="true"><span lang="en">Ash</span><span lang="zh-CN">行者</span></span>
+      <template><span lang="en">At 9.1 s, the refined shot brings the walker and the glowing title closer.</span><span lang="zh-CN">第 9.1 秒，改进版拉近了行者和发光的片名。</span></template>
+    </button><button type="button" data-clip="falls" aria-pressed="false">
+      <img data-src="assets/happywan/falls.jpg" width="352" height="198" alt="">
+      <span class="long-name"><span lang="en">Waterfall</span><span lang="zh-CN">瀑布</span></span><span class="short-name" aria-hidden="true"><span lang="en">Falls</span><span lang="zh-CN">瀑布</span></span>
+      <template><span lang="en">At 9.3 s, the refined display makes the readings larger but adds extra gauges.</span><span lang="zh-CN">第 9.3 秒，改进版放大了读数，也多出了原要求以外的仪表。</span></template>
+    </button>
   </div>
 </dialog>
 <dialog id="viewer" aria-labelledby="figure-caption">
